@@ -75,12 +75,14 @@ class DataService {
 axios.interceptors.response.use(
   response => response,
   error => {
-    const { response } = error;
+    const { response, config } = error;
     if (response) {
       if (response.status === 401) {
-        removeItem(TOKEN_WEB);
-        Cookies.remove(COOKIE_WEB);
-        window.location.href = '/';
+        if (config?.url !== '/login') {
+          removeItem(TOKEN_WEB);
+          Cookies.remove(COOKIE_WEB);
+          window.location.href = '/';
+        }
       }
       if (response.status === 500) {
         console.error('Error 500 en el servidor');

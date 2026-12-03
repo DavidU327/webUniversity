@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect } from 'react';
+import React, { useEffect } from 'react';
 import { NavLink, useHistory } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { Button, Form, Input } from 'antd';
@@ -15,11 +15,12 @@ function Login(){
 
   const [form] = Form.useForm();
 
-  const handleSubmit = useCallback((values) => {
+  const handleSubmit = (values) => {
     dispatch(loginUser(values));
-  }, [dispatch]);
+  };
 
   useEffect(() => {
+    console.log(login, 'aca va entrar');
     if(login){
       openNotification('success', 'Bienvenido', 'Has ingresado correctamente');
       history.push('/admin/dashboard');
@@ -27,6 +28,7 @@ function Login(){
   }, [login]);
 
   useEffect(() => {
+    console.log(error, 'error');
     if(error !== null){
       openNotification('error', 'Ocurrio un error', error);
       dispatch(cleanLogin());
