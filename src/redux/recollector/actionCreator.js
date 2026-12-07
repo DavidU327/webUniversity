@@ -289,10 +289,12 @@ const deleteRecollector = (id) => {
     try {
       dispatch(deleteRecollectorBegin());
       const response = await DataService.delete(`/deleteCollector/${id}`, {}, url);
+      console.log(response?.data, "segundo entra");
+      console.log(response.data.data, "aca no entra");
       if (response.data.code === 200) {
-        dispatch(deleteRecollectorSuccess(response.data.data));
+        dispatch(deleteRecollectorSuccess(response.data));
       } else {
-        dispatch(deleteRecollectorError(response.data?.error || 'Error al eliminar recolector'));
+        dispatch(deleteRecollectorError(response.data || 'Error al eliminar recolector'));
       }
     } catch (err) {
       dispatch(
